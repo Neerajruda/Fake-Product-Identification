@@ -163,6 +163,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     createParticles();
+    createAdvancedParticles();
     
     // Floating Icons Animation
     function animateFloatingIcons() {
