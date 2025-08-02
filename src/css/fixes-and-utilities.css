@@ -1,0 +1,415 @@
+/* ================================
+   FIXES & MISSING UTILITIES
+   ================================ */
+
+/* Bootstrap-style Utilities */
+.container {
+  width: 100%;
+  padding-right: var(--spacing-lg);
+  padding-left: var(--spacing-lg);
+  margin-right: auto;
+  margin-left: auto;
+  max-width: 1200px;
+}
+
+.container-fluid {
+  width: 100%;
+  padding-right: var(--spacing-lg);
+  padding-left: var(--spacing-lg);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+/* Display Utilities */
+.d-flex { display: flex !important; }
+.d-none { display: none !important; }
+.d-block { display: block !important; }
+.d-inline { display: inline !important; }
+.d-inline-block { display: inline-block !important; }
+
+@media (min-width: 768px) {
+  .d-md-flex { display: flex !important; }
+  .d-md-none { display: none !important; }
+  .d-md-block { display: block !important; }
+}
+
+/* Flex Utilities */
+.justify-content-center { justify-content: center !important; }
+.justify-content-between { justify-content: space-between !important; }
+.justify-content-end { justify-content: flex-end !important; }
+.align-items-center { align-items: center !important; }
+.align-items-start { align-items: flex-start !important; }
+.align-items-end { align-items: flex-end !important; }
+
+/* Spacing Utilities */
+.mb-3 { margin-bottom: var(--spacing-lg) !important; }
+.mb-4 { margin-bottom: var(--spacing-xl) !important; }
+.mb-5 { margin-bottom: var(--spacing-2xl) !important; }
+.mt-3 { margin-top: var(--spacing-lg) !important; }
+.mt-4 { margin-top: var(--spacing-xl) !important; }
+.mt-5 { margin-top: var(--spacing-2xl) !important; }
+.ml-3 { margin-left: var(--spacing-lg) !important; }
+.mr-3 { margin-right: var(--spacing-lg) !important; }
+
+/* Gap Utilities */
+.gap-3 { gap: var(--spacing-lg) !important; }
+
+/* Text Utilities */
+.text-center { text-align: center !important; }
+.text-left { text-align: left !important; }
+.text-right { text-align: right !important; }
+
+.text-muted { 
+  color: var(--current-text-muted) !important; 
+  opacity: 0.8;
+}
+
+.lead {
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+/* Badge Components */
+.badge {
+  display: inline-block;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: baseline;
+  border-radius: var(--radius-md);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.bg-success {
+  background: var(--blockchain-green) !important;
+  color: white !important;
+}
+
+.bg-primary {
+  background: var(--primary) !important;
+  color: white !important;
+}
+
+.bg-info {
+  background: var(--blockchain-cyan) !important;
+  color: white !important;
+}
+
+.bg-secondary {
+  background: var(--secondary) !important;
+  color: white !important;
+}
+
+/* Improved Text Contrast for Dark Mode */
+[data-theme="dark"] {
+  --current-bg: var(--dark-bg);
+  --current-surface: var(--dark-surface);
+  --current-surface-hover: var(--dark-surface-hover);
+  --current-text: var(--dark-text);
+  --current-text-muted: var(--dark-text-muted);
+}
+
+[data-theme="light"] {
+  --current-bg: var(--light-bg);
+  --current-surface: var(--light-surface);
+  --current-surface-hover: var(--light-surface-hover);
+  --current-text: var(--light-text);
+  --current-text-muted: var(--light-text-muted);
+}
+
+/* Force text visibility improvements */
+body {
+  color: var(--current-text);
+  background: var(--current-bg);
+}
+
+h1, h2, h3, h4, h5, h6,
+.heading-1, .heading-2, .heading-3, .heading-4 {
+  color: var(--current-text) !important;
+}
+
+p, span, div {
+  color: var(--current-text);
+}
+
+/* Card improvements */
+.action-card,
+.feature-card,
+.ecosystem-card,
+.blockchain-card {
+  background: var(--current-surface) !important;
+  color: var(--current-text) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.action-card h3,
+.feature-card h3,
+.ecosystem-card h3,
+.blockchain-card h3 {
+  color: var(--current-text) !important;
+}
+
+.action-card p,
+.feature-card p,
+.ecosystem-card p,
+.blockchain-card p {
+  color: var(--current-text-muted) !important;
+}
+
+/* Stats improvements */
+.stat-card {
+  background: var(--current-surface) !important;
+  color: var(--current-text) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.stat-number {
+  color: var(--primary) !important;
+}
+
+.stat-label {
+  color: var(--current-text-muted) !important;
+}
+
+/* Activity items */
+.activity-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.activity-title {
+  color: var(--current-text) !important;
+  font-weight: 600;
+}
+
+.activity-time {
+  color: var(--current-text-muted) !important;
+  font-size: 0.875rem;
+}
+
+.recent-activity {
+  background: var(--current-surface) !important;
+  color: var(--current-text) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Navigation improvements */
+.nav-link {
+  color: var(--current-text) !important;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--primary) !important;
+}
+
+/* Theme-specific navbar background */
+[data-theme="dark"] .modern-navbar {
+  background: rgba(15, 23, 42, 0.9) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+[data-theme="light"] .modern-navbar {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Ensure content sections are visible */
+.dashboard-section,
+.features-section,
+.verification-hero,
+.qr-scanner-section {
+  background: var(--current-bg) !important;
+  color: var(--current-text) !important;
+}
+
+/* Make sure dashboard header text is visible */
+.dashboard-header {
+  background: var(--gradient-blockchain) !important;
+  color: white !important;
+}
+
+.dashboard-header h1,
+.dashboard-header p {
+  color: white !important;
+}
+
+/* Scanner interface improvements */
+.scanner-interface {
+  background: var(--current-surface) !important;
+  color: var(--current-text) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Detail items */
+.detail-item {
+  background: var(--current-surface) !important;
+  color: var(--current-text) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.detail-label {
+  color: var(--current-text-muted) !important;
+}
+
+.detail-value {
+  color: var(--current-text) !important;
+}
+
+/* Trail steps */
+.trail-step {
+  background: var(--current-surface) !important;
+  color: var(--current-text) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.trail-content h4 {
+  color: var(--current-text) !important;
+}
+
+.trail-content p {
+  color: var(--current-text-muted) !important;
+}
+
+/* Showcase cards */
+.showcase-card {
+  background: var(--current-surface) !important;
+  color: var(--current-text) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.showcase-card h4 {
+  color: var(--current-text) !important;
+}
+
+.showcase-card p {
+  color: var(--current-text-muted) !important;
+}
+
+/* Footer improvements */
+.modern-footer {
+  background: var(--current-surface) !important;
+  color: var(--current-text) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.footer-brand h3 {
+  color: var(--current-text) !important;
+}
+
+.footer-brand p {
+  color: var(--current-text-muted) !important;
+}
+
+.link-group h4 {
+  color: var(--current-text) !important;
+}
+
+.link-group a {
+  color: var(--current-text-muted) !important;
+}
+
+.footer-bottom {
+  color: var(--current-text-muted) !important;
+}
+
+/* Hero section text visibility */
+.hero-section {
+  color: white !important;
+}
+
+.hero-title,
+.hero-subtitle {
+  color: white !important;
+}
+
+/* Verification section improvements */
+.verification-hero {
+  color: white !important;
+}
+
+.verification-hero h1,
+.verification-hero p {
+  color: white !important;
+}
+
+/* Process step improvements */
+.step-content h3 {
+  color: var(--current-text) !important;
+}
+
+.step-content p {
+  color: var(--current-text-muted) !important;
+}
+
+/* Feature list improvements */
+.feature-list li {
+  color: var(--current-text) !important;
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+  .container,
+  .container-fluid {
+    padding-left: var(--spacing-md);
+    padding-right: var(--spacing-md);
+  }
+  
+  .gap-3 {
+    gap: var(--spacing-md) !important;
+  }
+}
+
+/* Font Mono Utility */
+.font-mono {
+  font-family: var(--font-mono) !important;
+}
+
+/* Ensure all sections have proper background */
+section {
+  position: relative;
+  z-index: 1;
+}
+
+/* Fix potential z-index issues */
+.modern-navbar {
+  z-index: 1000 !important;
+}
+
+.theme-toggle {
+  z-index: 1001 !important;
+}
+
+/* Animation performance improvements */
+* {
+  box-sizing: border-box;
+}
+
+.gpu-accelerated,
+.blockchain-card,
+.feature-card,
+.action-card {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Ensure proper line heights for readability */
+p, .text-muted, .lead {
+  line-height: 1.6;
+}
+
+/* Additional contrast improvements */
+[data-theme="dark"] .text-muted {
+  color: #94a3b8 !important;
+  opacity: 0.9;
+}
+
+[data-theme="light"] .text-muted {
+  color: #64748b !important;
+  opacity: 0.8;
+}
