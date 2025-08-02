@@ -1,74 +1,598 @@
-<!doctype html>
-<html lang="en">
-  <head>
-  	<title>Fake Product Identification</title>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-	<link href='https://fonts.googleapis.com/css?family=Roboto:400,100,300,700' rel='stylesheet' type='text/css'>
-	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-	<link rel="stylesheet" href="css/style.css">
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Platform | VerifiChain</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/modern-style.css">
+    <link rel="stylesheet" href="css/advanced-animations.css">
+    <link rel="stylesheet" href="css/fixes-and-utilities.css">
+    <link rel="stylesheet" href="css/animate.css">
+    
+    <style>
+        body {
+            padding-top: 100px;
+        }
+        
+        .seller-hero {
+            background: var(--gradient-secondary);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .inventory-section {
+            padding: 4rem 0;
+            background: var(--current-bg);
+        }
+        
+        .inventory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .product-card {
+            background: var(--current-surface);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: var(--gradient-blockchain);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .product-status {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-md);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .status-verified {
+            background: var(--blockchain-green);
+            color: white;
+        }
+        
+        .status-pending {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .status-sold {
+            background: var(--current-text-muted);
+            color: white;
+        }
+        
+        .sales-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .dashboard-card {
+            background: var(--current-surface);
+            padding: 2rem;
+            border-radius: var(--radius-xl);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .dashboard-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-secondary);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .dashboard-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .dashboard-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            margin: 0 auto 1rem;
+        }
+        
+        .dashboard-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--secondary);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .recent-sales {
+            background: var(--current-surface);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .sale-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .sale-item:last-child {
+            border-bottom: none;
+        }
+        
+        .sale-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .sale-details {
+            flex: 1;
+        }
+        
+        .sale-product {
+            font-weight: 600;
+            color: var(--current-text);
+        }
+        
+        .sale-customer {
+            font-size: 0.875rem;
+            color: var(--current-text-muted);
+        }
+        
+        .sale-amount {
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        
+        .verification-tools {
+            background: var(--current-surface);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 2rem;
+        }
+        
+        .tool-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--current-bg);
+            border-radius: var(--radius-lg);
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .tool-item:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .tool-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Dark Mode Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
 
-	</head>
-	<body>
-	<section class="ftco-section">
-		<div class="container-fluid px-md-5">
-			<div class="row justify-content-between">
-				<div class="col-md-8 order-md-last">
-					<div class="row">
-						<div class="col-md-6 text-center">
-							<a class="navbar-brand" href="index.html">Fake Product Identification <span>through Blockchain</span></a>
-						</div>
-						<div class="col-md-6 d-md-flex justify-content-end mb-md-0 mb-3">
-							<form action="#" class="searchform order-lg-last">
-			          
-			        </form>
-						</div>
-					</div>
-				</div>
-				<div class="col-md-4 d-flex">
-					<div class="social-media">
-		    		
-	        </div>
-				</div>
-			</div>
-		</div>
-		<nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
-	    <div class="container-fluid">
-	    
-	      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
-	        <span class="fa fa-bars"></span> Menu
-	      </button>
-	      <div class="collapse navbar-collapse" id="ftco-nav">
-	        <ul class="navbar-nav m-auto">
-	        	<li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
-	        	<li class="nav-item"><a href="sellProductSeller.html" class="nav-link">Sell Product To Consumer</a></li>
-            <li class="nav-item"><a href="queryProducts.html" class="nav-link">Products For sale</a></li>
-	        </ul>
-	      </div>
-	    </div>
-	  </nav>
-    <!-- END nav -->
-	
-    <section>
-      <div class="container">
-        <h2>
-        Seller
-        </h2>
-        <h3>
-        Go to navigation bar to perform operations.
-        </h3>
-      </section>
+    <!-- Modern Navigation -->
+    <nav class="modern-navbar" id="navbar">
+        <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="index.html" class="nav-brand">
+                    <i class="fas fa-shield-alt"></i> VerifiChain
+                </a>
+                
+                <ul class="nav-links d-none d-md-flex">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="#inventory" class="nav-link">Inventory</a></li>
+                    <li><a href="#sales" class="nav-link">Sales</a></li>
+                    <li><a href="#tools" class="nav-link">Tools</a></li>
+                </ul>
+                
+                <div class="d-flex gap-3">
+                    <a href="manufacturer.html" class="btn-modern btn-outline">Manufacturer</a>
+                    <a href="consumer.html" class="btn-modern btn-primary">Consumer Hub</a>
+                </div>
+                
+                <!-- Mobile Menu Toggle -->
+                <button class="d-md-none btn-modern btn-outline" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
 
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
-  <script src="js/popper.js"></script>
-  <script src="js/bootstrap.min.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/web3.min.js"></script>
-  <script src="js/truffle-contract.js"></script>
-  <script src="js/sellerDataApp.js"></script>
-  </body>
+    <!-- Seller Hero -->
+    <section class="seller-hero">
+        <div class="container">
+            <h1 class="heading-1 mb-3">
+                <i class="fas fa-store"></i>
+                Seller Platform
+            </h1>
+            <p class="lead">Manage your verified product inventory and sales with blockchain transparency</p>
+            
+            <!-- Circuit Board Pattern -->
+            <div class="circuit-board"></div>
+        </div>
+    </section>
+
+    <!-- Sales Dashboard -->
+    <section class="dashboard-section" id="sales">
+        <div class="container">
+            <h2 class="heading-2 text-gradient text-center mb-5">Sales Dashboard</h2>
+            
+            <div class="sales-dashboard">
+                <div class="dashboard-card hover-lift">
+                    <div class="dashboard-icon">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <div class="dashboard-number" data-target="89">0</div>
+                    <div class="dashboard-label">Products in Stock</div>
+                </div>
+                
+                <div class="dashboard-card hover-lift">
+                    <div class="dashboard-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="dashboard-number" data-target="147">0</div>
+                    <div class="dashboard-label">Total Sales</div>
+                </div>
+                
+                <div class="dashboard-card hover-lift">
+                    <div class="dashboard-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="dashboard-number" data-target="12560">0</div>
+                    <div class="dashboard-label">Revenue ($)</div>
+                </div>
+                
+                <div class="dashboard-card hover-lift">
+                    <div class="dashboard-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="dashboard-number" data-target="98">0</div>
+                    <div class="dashboard-label">% Verified</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Inventory Section -->
+    <section class="inventory-section" id="inventory">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <h2 class="heading-2 text-gradient">Product Inventory</h2>
+                <div class="d-flex gap-3">
+                    <button class="btn-modern btn-outline">
+                        <i class="fas fa-filter"></i> Filter
+                    </button>
+                    <button class="btn-modern btn-secondary">
+                        <i class="fas fa-plus"></i> Add Product
+                    </button>
+                </div>
+            </div>
+            
+            <div class="inventory-grid">
+                <div class="product-card scroll-reveal">
+                    <div class="product-image">
+                        <div class="product-status status-verified">
+                            <i class="fas fa-check"></i> Verified
+                        </div>
+                        <i class="fas fa-mobile-alt" style="font-size: 3rem; color: white;"></i>
+                    </div>
+                    <h3 class="heading-3 mb-2">Premium Smartphone XZ</h3>
+                    <p class="text-muted mb-3">Latest model with advanced features</p>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="text-gradient font-mono">ID: XZ2024001</span>
+                        <span class="badge bg-success">In Stock</span>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn-modern btn-primary">
+                            <i class="fas fa-eye"></i> View Details
+                        </button>
+                        <button class="btn-modern btn-outline">
+                            <i class="fas fa-qrcode"></i> QR Code
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="product-card scroll-reveal">
+                    <div class="product-image">
+                        <div class="product-status status-verified">
+                            <i class="fas fa-check"></i> Verified
+                        </div>
+                        <i class="fas fa-laptop" style="font-size: 3rem; color: white;"></i>
+                    </div>
+                    <h3 class="heading-3 mb-2">Gaming Laptop Pro</h3>
+                    <p class="text-muted mb-3">High-performance gaming machine</p>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="text-gradient font-mono">ID: LP2024007</span>
+                        <span class="badge bg-success">In Stock</span>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn-modern btn-primary">
+                            <i class="fas fa-eye"></i> View Details
+                        </button>
+                        <button class="btn-modern btn-outline">
+                            <i class="fas fa-qrcode"></i> QR Code
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="product-card scroll-reveal">
+                    <div class="product-image">
+                        <div class="product-status status-sold">
+                            <i class="fas fa-check-double"></i> Sold
+                        </div>
+                        <i class="fas fa-headphones" style="font-size: 3rem; color: white;"></i>
+                    </div>
+                    <h3 class="heading-3 mb-2">Wireless Headphones</h3>
+                    <p class="text-muted mb-3">Premium noise-canceling audio</p>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="text-gradient font-mono">ID: WH2024015</span>
+                        <span class="badge bg-secondary">Sold</span>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn-modern btn-outline">
+                            <i class="fas fa-history"></i> Sale History
+                        </button>
+                        <button class="btn-modern btn-outline">
+                            <i class="fas fa-receipt"></i> Receipt
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="product-card scroll-reveal">
+                    <div class="product-image">
+                        <div class="product-status status-pending">
+                            <i class="fas fa-clock"></i> Pending
+                        </div>
+                        <i class="fas fa-tablet-alt" style="font-size: 3rem; color: white;"></i>
+                    </div>
+                    <h3 class="heading-3 mb-2">Digital Tablet Plus</h3>
+                    <p class="text-muted mb-3">Professional drawing and design tablet</p>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="text-gradient font-mono">ID: DT2024023</span>
+                        <span class="badge bg-info">Verification</span>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn-modern btn-secondary">
+                            <i class="fas fa-hourglass-half"></i> Pending
+                        </button>
+                        <button class="btn-modern btn-outline">
+                            <i class="fas fa-info"></i> Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Sales -->
+    <section style="padding: 4rem 0; background: var(--current-surface);">
+        <div class="container">
+            <h2 class="heading-2 text-gradient text-center mb-5">Recent Sales Activity</h2>
+            
+            <div class="recent-sales">
+                <div class="sale-item">
+                    <div class="sale-avatar">JD</div>
+                    <div class="sale-details">
+                        <div class="sale-product">Premium Smartphone XZ</div>
+                        <div class="sale-customer">John Doe • 2 hours ago</div>
+                    </div>
+                    <div class="sale-amount">$899</div>
+                </div>
+                
+                <div class="sale-item">
+                    <div class="sale-avatar">SM</div>
+                    <div class="sale-details">
+                        <div class="sale-product">Wireless Headphones</div>
+                        <div class="sale-customer">Sarah Miller • 5 hours ago</div>
+                    </div>
+                    <div class="sale-amount">$299</div>
+                </div>
+                
+                <div class="sale-item">
+                    <div class="sale-avatar">RJ</div>
+                    <div class="sale-details">
+                        <div class="sale-product">Gaming Laptop Pro</div>
+                        <div class="sale-customer">Robert Johnson • 1 day ago</div>
+                    </div>
+                    <div class="sale-amount">$1,299</div>
+                </div>
+                
+                <div class="sale-item">
+                    <div class="sale-avatar">MK</div>
+                    <div class="sale-details">
+                        <div class="sale-product">Digital Tablet Plus</div>
+                        <div class="sale-customer">Maria Kim • 2 days ago</div>
+                    </div>
+                    <div class="sale-amount">$499</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Verification Tools -->
+    <section style="padding: 4rem 0; background: var(--current-bg);" id="tools">
+        <div class="container">
+            <h2 class="heading-2 text-gradient text-center mb-5">Verification Tools</h2>
+            
+            <div class="verification-tools">
+                <div class="tool-item">
+                    <div class="tool-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <div>
+                        <h4 class="heading-4">QR Code Generator</h4>
+                        <p class="text-muted">Generate verification QR codes for your products</p>
+                    </div>
+                    <button class="btn-modern btn-secondary ml-auto">Launch</button>
+                </div>
+                
+                <div class="tool-item">
+                    <div class="tool-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div>
+                        <h4 class="heading-4">Product Verifier</h4>
+                        <p class="text-muted">Verify product authenticity before sale</p>
+                    </div>
+                    <button class="btn-modern btn-secondary ml-auto">Verify</button>
+                </div>
+                
+                <div class="tool-item">
+                    <div class="tool-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div>
+                        <h4 class="heading-4">Sales Analytics</h4>
+                        <p class="text-muted">Track performance and customer insights</p>
+                    </div>
+                    <button class="btn-modern btn-secondary ml-auto">Analyze</button>
+                </div>
+                
+                <div class="tool-item">
+                    <div class="tool-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div>
+                        <h4 class="heading-4">Blockchain Explorer</h4>
+                        <p class="text-muted">View transaction history on blockchain</p>
+                    </div>
+                    <button class="btn-modern btn-secondary ml-auto">Explore</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/web3.min.js"></script>
+    <script src="js/truffle-contract.js"></script>
+    <script src="js/modern-interactions.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate dashboard numbers
+            const dashboardNumbers = document.querySelectorAll('.dashboard-number[data-target]');
+            
+            const counterObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = parseInt(entry.target.getAttribute('data-target'));
+                        const duration = 2000;
+                        const increment = target / (duration / 16);
+                        let current = 0;
+                        
+                        const updateCounter = () => {
+                            current += increment;
+                            if (current < target) {
+                                entry.target.textContent = Math.floor(current).toLocaleString();
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                entry.target.textContent = target.toLocaleString();
+                            }
+                        };
+                        
+                        updateCounter();
+                        counterObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            dashboardNumbers.forEach(counter => {
+                counterObserver.observe(counter);
+            });
+            
+            // Scroll reveal animations
+            const scrollElements = document.querySelectorAll('.scroll-reveal');
+            
+            const scrollObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        scrollObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.2 });
+            
+            scrollElements.forEach(element => {
+                scrollObserver.observe(element);
+            });
+        });
+    </script>
+</body>
 </html>
-
-
-
-
