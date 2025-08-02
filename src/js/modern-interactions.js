@@ -109,29 +109,56 @@ document.addEventListener('DOMContentLoaded', function() {
         sectionObserver.observe(section);
     });
     
-    // Particle Animation
+    // Enhanced Particle Animation System
     function createParticles() {
         const particlesContainer = document.getElementById('particles');
         if (!particlesContainer) return;
-        
+
         const particleCount = 50;
-        
+
         for (let i = 0; i < particleCount; i++) {
             const particle = document.createElement('div');
             particle.className = 'particle';
-            
+
             // Random starting position
             particle.style.left = Math.random() * 100 + '%';
             particle.style.top = Math.random() * 100 + '%';
-            
+
             // Random animation delay and duration
             particle.style.animationDelay = Math.random() * 6 + 's';
             particle.style.animationDuration = (Math.random() * 4 + 4) + 's';
-            
+
             // Random opacity
             particle.style.opacity = Math.random() * 0.5 + 0.2;
-            
+
             particlesContainer.appendChild(particle);
+        }
+    }
+
+    // Advanced Particle System for Hero Section
+    function createAdvancedParticles() {
+        const particleSystemContainer = document.getElementById('particleSystem');
+        if (!particleSystemContainer) return;
+
+        const particleTypes = ['particle-large', 'particle-medium', 'particle-small'];
+        const particleCount = 30;
+
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            const type = particleTypes[Math.floor(Math.random() * particleTypes.length)];
+            particle.className = type;
+
+            // Random starting position
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = '100vh';
+
+            // Random animation delay
+            particle.style.animationDelay = Math.random() * 12 + 's';
+
+            // Random horizontal movement
+            particle.style.setProperty('--random-x', (Math.random() - 0.5) * 200 + 'px');
+
+            particleSystemContainer.appendChild(particle);
         }
     }
     
