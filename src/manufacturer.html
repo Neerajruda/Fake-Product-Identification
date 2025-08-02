@@ -1,79 +1,497 @@
-<!doctype html>
-<html lang="en">
-  <head>
-  	<title>Fake Product Identification</title>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-	<link href='https://fonts.googleapis.com/css?family=Roboto:400,100,300,700' rel='stylesheet' type='text/css'>
-	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-	<link rel="stylesheet" href="css/style.css">
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manufacturer Portal | BlockVerify</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/modern-style.css">
+    <link rel="stylesheet" href="css/advanced-animations.css">
+    <link rel="stylesheet" href="css/animate.css">
+    
+    <style>
+        body {
+            padding-top: 100px;
+        }
+        
+        .dashboard-section {
+            min-height: 100vh;
+            padding: 2rem 0;
+            background: var(--current-bg);
+        }
+        
+        .dashboard-header {
+            background: var(--gradient-blockchain);
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 3rem;
+            border-radius: var(--radius-xl);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .dashboard-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.5;
+        }
+        
+        .action-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .action-card {
+            background: var(--current-surface);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .action-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-blockchain);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .action-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .action-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-blockchain);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .action-card:hover .card-icon {
+            transform: scale(1.1) rotate(10deg);
+        }
+        
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .stat-card {
+            background: var(--current-surface);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: block;
+        }
+        
+        .recent-activity {
+            background: var(--current-surface);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-blockchain);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9rem;
+        }
+        
+        .floating-action-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            text-decoration: none;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .floating-action-btn:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-xl);
+        }
+    </style>
+</head>
+<body>
+    <!-- Dark Mode Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
 
-	</head>
-	<body>
-	<section class="ftco-section">
-		<div class="container-fluid px-md-5">
-			<div class="row justify-content-between">
-				<div class="col-md-8 order-md-last">
-					<div class="row">
-						<div class="col-md-6 text-center">
-							<a class="navbar-brand" href="index.html">Fake Product Identification <span>through Blockchain</span></a>
-						</div>
-						<div class="col-md-6 d-md-flex justify-content-end mb-md-0 mb-3">
-							<form action="#" class="searchform order-lg-last">
-			          
-			        </form>
-						</div>
-					</div>
-				</div>
-				<div class="col-md-4 d-flex">
-					<div class="social-media">
-		    		
-	        </div>
-				</div>
-			</div>
-		</div>
-		<nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
-	    <div class="container-fluid">
-	    
-	      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
-	        <span class="fa fa-bars"></span> Menu
-	      </button>
-	      <div class="collapse navbar-collapse" id="ftco-nav">
-	        <ul class="navbar-nav m-auto">
-	        	<li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
-	        	<li class="nav-item"><a href="addProduct.html" class="nav-link">Add Product</a></li>
-				<li class="nav-item "><a href="addSeller.html" class="nav-link">Add Seller</a></li>
+    <!-- Modern Navigation -->
+    <nav class="modern-navbar" id="navbar">
+        <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="index.html" class="nav-brand">
+                    <i class="fas fa-shield-alt"></i> BlockVerify
+                </a>
+                
+                <ul class="nav-links d-none d-md-flex">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="addProduct.html" class="nav-link">Add Product</a></li>
+                    <li><a href="addSeller.html" class="nav-link">Add Seller</a></li>
+                    <li><a href="sellProductManufacturer.html" class="nav-link">Sell to Seller</a></li>
+                    <li><a href="querySeller.html" class="nav-link">Query Seller</a></li>
+                </ul>
+                
+                <div class="d-flex gap-3">
+                    <a href="seller.html" class="btn-modern btn-outline">Seller Portal</a>
+                    <a href="consumer.html" class="btn-modern btn-primary">Consumer Hub</a>
+                </div>
+                
+                <!-- Mobile Menu Toggle -->
+                <button class="d-md-none btn-modern btn-outline" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
 
-	          	<li class="nav-item"><a href="sellProductManufacturer.html" class="nav-link">Sell Product To Seller</a></li>
-				  <li class="nav-item"><a href="querySeller.html" class="nav-link">Query Seller</a></li>
+    <!-- Dashboard Section -->
+    <section class="dashboard-section">
+        <div class="container">
+            <!-- Dashboard Header -->
+            <div class="dashboard-header text-center">
+                <h1 class="heading-1 mb-3">
+                    <i class="fas fa-industry"></i>
+                    Manufacturer Portal
+                </h1>
+                <p class="lead">Manage your products, sellers, and blockchain registrations</p>
+                
+                <!-- DNA Helix Animation -->
+                <div class="dna-helix">
+                    <div class="dna-strand"></div>
+                    <div class="dna-strand"></div>
+                    <div class="dna-base" style="top: 10%;"></div>
+                    <div class="dna-base" style="top: 30%;"></div>
+                    <div class="dna-base" style="top: 50%;"></div>
+                    <div class="dna-base" style="top: 70%;"></div>
+                    <div class="dna-base" style="top: 90%;"></div>
+                </div>
+            </div>
 
-	        </ul>
-	      </div>
-	    </div>
-	  </nav>
-    <!-- END nav -->
+            <!-- Quick Stats -->
+            <div class="quick-stats">
+                <div class="stat-card hover-lift">
+                    <div class="stat-number" data-target="156">0</div>
+                    <div class="stat-label">Products Registered</div>
+                </div>
+                <div class="stat-card hover-lift">
+                    <div class="stat-number" data-target="23">0</div>
+                    <div class="stat-label">Active Sellers</div>
+                </div>
+                <div class="stat-card hover-lift">
+                    <div class="stat-number" data-target="1247">0</div>
+                    <div class="stat-label">Products Sold</div>
+                </div>
+                <div class="stat-card hover-lift">
+                    <div class="stat-number" data-target="99">0</div>
+                    <div class="stat-label text-gradient">% Authentic</div>
+                </div>
+            </div>
 
-	</section>
+            <!-- Action Cards -->
+            <div class="action-cards">
+                <div class="action-card blockchain-card scroll-reveal">
+                    <div class="card-icon">
+                        <i class="fas fa-plus-circle"></i>
+                    </div>
+                    <h3 class="heading-3 mb-3">Add New Product</h3>
+                    <p class="text-muted mb-4">
+                        Register new products on the blockchain with unique identifiers 
+                        and QR codes for authentication.
+                    </p>
+                    <a href="addProduct.html" class="btn-modern btn-primary liquid-button">
+                        <i class="fas fa-rocket"></i>
+                        Add Product
+                    </a>
+                </div>
 
-	<section>
-		<div class="container">
-		  <h2>
-			Manufacturer
-		  </h2>
-		  <h3>
-			Go to navigation bar to perform operations.
-		  </h3>
-	  </section>
+                <div class="action-card blockchain-card scroll-reveal">
+                    <div class="card-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3 class="heading-3 mb-3">Manage Sellers</h3>
+                    <p class="text-muted mb-4">
+                        Add authorized sellers to your network and manage their 
+                        permissions for product distribution.
+                    </p>
+                    <a href="addSeller.html" class="btn-modern btn-secondary liquid-button">
+                        <i class="fas fa-users"></i>
+                        Manage Sellers
+                    </a>
+                </div>
 
-	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
-	<script src="js/popper.js"></script>
-	<script src="js/bootstrap.min.js"></script>
-	<script src="js/main.js"></script>
-	<script src="js/web3.min.js"></script>
-	<script src="js/truffle-contract.js"></script>
+                <div class="action-card blockchain-card scroll-reveal">
+                    <div class="card-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3 class="heading-3 mb-3">Sell to Seller</h3>
+                    <p class="text-muted mb-4">
+                        Transfer products to authorized sellers with blockchain 
+                        tracking and verification records.
+                    </p>
+                    <a href="sellProductManufacturer.html" class="btn-modern btn-outline liquid-button">
+                        <i class="fas fa-exchange-alt"></i>
+                        Sell Products
+                    </a>
+                </div>
+
+                <div class="action-card blockchain-card scroll-reveal">
+                    <div class="card-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3 class="heading-3 mb-3">Query Sellers</h3>
+                    <p class="text-muted mb-4">
+                        Search and verify seller information, view their transaction 
+                        history and current inventory status.
+                    </p>
+                    <a href="querySeller.html" class="btn-modern btn-outline liquid-button">
+                        <i class="fas fa-database"></i>
+                        Query Sellers
+                    </a>
+                </div>
+
+                <div class="action-card blockchain-card scroll-reveal">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="heading-3 mb-3">Analytics Dashboard</h3>
+                    <p class="text-muted mb-4">
+                        View detailed analytics, sales reports, and performance 
+                        metrics for your products and sellers.
+                    </p>
+                    <a href="#analytics" class="btn-modern btn-secondary liquid-button">
+                        <i class="fas fa-chart-bar"></i>
+                        View Analytics
+                    </a>
+                </div>
+
+                <div class="action-card blockchain-card scroll-reveal">
+                    <div class="card-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <h3 class="heading-3 mb-3">QR Code Generator</h3>
+                    <p class="text-muted mb-4">
+                        Generate and manage QR codes for your products with 
+                        custom designs and verification links.
+                    </p>
+                    <a href="#qr-generator" class="btn-modern btn-primary liquid-button">
+                        <i class="fas fa-qrcode"></i>
+                        Generate QR
+                    </a>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="recent-activity scroll-reveal">
+                <h3 class="heading-3 mb-4">
+                    <i class="fas fa-clock"></i>
+                    Recent Activity
+                </h3>
+                
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-title">New product registered</div>
+                        <div class="activity-time text-muted">2 minutes ago</div>
+                    </div>
+                    <div class="activity-status">
+                        <span class="badge bg-success">Completed</span>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-title">Product sold to TechStore Ltd.</div>
+                        <div class="activity-time text-muted">15 minutes ago</div>
+                    </div>
+                    <div class="activity-status">
+                        <span class="badge bg-primary">Processed</span>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-title">New seller authorized</div>
+                        <div class="activity-time text-muted">1 hour ago</div>
+                    </div>
+                    <div class="activity-status">
+                        <span class="badge bg-info">Verified</span>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-title">Product verification completed</div>
+                        <div class="activity-time text-muted">3 hours ago</div>
+                    </div>
+                    <div class="activity-status">
+                        <span class="badge bg-success">Verified</span>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-title">QR codes generated for batch #12345</div>
+                        <div class="activity-time text-muted">5 hours ago</div>
+                    </div>
+                    <div class="activity-status">
+                        <span class="badge bg-secondary">Generated</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Action Button -->
+    <a href="addProduct.html" class="floating-action-btn" title="Quick Add Product">
+        <i class="fas fa-plus"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/web3.min.js"></script>
+    <script src="js/truffle-contract.js"></script>
+    <script src="js/modern-interactions.js"></script>
+    
+    <script>
+        // Additional animations for dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate stat counters
+            const statNumbers = document.querySelectorAll('.stat-number[data-target]');
+            
+            const counterObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = parseInt(entry.target.getAttribute('data-target'));
+                        const duration = 2000;
+                        const increment = target / (duration / 16);
+                        let current = 0;
+                        
+                        const updateCounter = () => {
+                            current += increment;
+                            if (current < target) {
+                                entry.target.textContent = Math.floor(current);
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                entry.target.textContent = target;
+                            }
+                        };
+                        
+                        updateCounter();
+                        counterObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            statNumbers.forEach(counter => {
+                counterObserver.observe(counter);
+            });
+            
+            // Scroll reveal animation
+            const scrollElements = document.querySelectorAll('.scroll-reveal');
+            
+            const scrollObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        scrollObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.2 });
+            
+            scrollElements.forEach(element => {
+                scrollObserver.observe(element);
+            });
+        });
+    </script>
 </body>
 </html>
-
-
-
-
