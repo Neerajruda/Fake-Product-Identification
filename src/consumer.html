@@ -1,74 +1,554 @@
-<!doctype html>
-<html lang="en">
-  <head>
-  	<title>Fake Product Identification</title>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-	<link href='https://fonts.googleapis.com/css?family=Roboto:400,100,300,700' rel='stylesheet' type='text/css'>
-	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-	<link rel="stylesheet" href="css/style.css">
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consumer Hub | BlockVerify</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/modern-style.css">
+    <link rel="stylesheet" href="css/advanced-animations.css">
+    <link rel="stylesheet" href="css/fixes-and-utilities.css">
+    <link rel="stylesheet" href="css/animate.css">
+    
+    <style>
+        body {
+            padding-top: 100px;
+        }
+        
+        .verification-hero {
+            background: var(--gradient-blockchain);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .qr-scanner-section {
+            padding: 4rem 0;
+            background: var(--current-bg);
+        }
+        
+        .scanner-interface {
+            max-width: 500px;
+            margin: 0 auto;
+            background: var(--current-surface);
+            border-radius: var(--radius-xl);
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+        
+        .scanner-frame {
+            width: 300px;
+            height: 300px;
+            border: 3px solid var(--primary);
+            border-radius: var(--radius-lg);
+            margin: 0 auto 2rem;
+            position: relative;
+            background: rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .scanner-frame::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-blockchain);
+            animation: scanLine 2s linear infinite;
+        }
+        
+        @keyframes scanLine {
+            0% { top: 0; opacity: 1; }
+            50% { top: 50%; opacity: 0.5; }
+            100% { top: 100%; opacity: 0; }
+        }
+        
+        .scanner-corners {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+        }
+        
+        .corner {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border: 3px solid var(--blockchain-cyan);
+        }
+        
+        .corner.top-left {
+            top: 0;
+            left: 0;
+            border-right: none;
+            border-bottom: none;
+        }
+        
+        .corner.top-right {
+            top: 0;
+            right: 0;
+            border-left: none;
+            border-bottom: none;
+        }
+        
+        .corner.bottom-left {
+            bottom: 0;
+            left: 0;
+            border-right: none;
+            border-top: none;
+        }
+        
+        .corner.bottom-right {
+            bottom: 0;
+            right: 0;
+            border-left: none;
+            border-top: none;
+        }
+        
+        .verification-result {
+            background: var(--current-surface);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            margin-top: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: none;
+        }
+        
+        .verification-result.authentic {
+            border-color: var(--blockchain-green);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.05));
+        }
+        
+        .verification-result.fake {
+            border-color: var(--red);
+            background: linear-gradient(135deg, rgba(220, 53, 69, 0.1), rgba(220, 53, 69, 0.05));
+        }
+        
+        .product-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .detail-item {
+            background: var(--current-surface);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .detail-label {
+            font-size: 0.9rem;
+            color: var(--current-text-muted);
+            margin-bottom: 0.5rem;
+        }
+        
+        .detail-value {
+            font-weight: 600;
+            color: var(--current-text);
+        }
+        
+        .blockchain-trail {
+            margin-top: 3rem;
+        }
+        
+        .trail-step {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: var(--current-surface);
+            border-radius: var(--radius-lg);
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+        
+        .trail-step::before {
+            content: '';
+            position: absolute;
+            left: 2rem;
+            bottom: -1rem;
+            width: 2px;
+            height: 1rem;
+            background: var(--gradient-blockchain);
+        }
+        
+        .trail-step:last-child::before {
+            display: none;
+        }
+        
+        .trail-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-blockchain);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .features-section {
+            padding: 4rem 0;
+            background: var(--current-surface);
+        }
+        
+        .feature-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .showcase-card {
+            text-align: center;
+            padding: 2rem;
+            background: var(--current-bg);
+            border-radius: var(--radius-xl);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .showcase-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .showcase-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-blockchain);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            margin: 0 auto 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Dark Mode Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
 
-	</head>
-	<body>
-	<section class="ftco-section">
-		<div class="container-fluid px-md-5">
-			<div class="row justify-content-between">
-				<div class="col-md-8 order-md-last">
-					<div class="row">
-						<div class="col-md-6 text-center">
-							<a class="navbar-brand" href="index.html">Fake Product Identification <span>through Blockchain</span></a>
-						</div>
-						<div class="col-md-6 d-md-flex justify-content-end mb-md-0 mb-3">
-							<form action="#" class="searchform order-lg-last">
-			          
-			        </form>
-						</div>
-					</div>
-				</div>
-				<div class="col-md-4 d-flex">
-					<div class="social-media">
-		    		
-	        </div>
-				</div>
-			</div>
-		</div>
-		<nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
-	    <div class="container-fluid">
-	    
-	      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
-	        <span class="fa fa-bars"></span> Menu
-	      </button>
-	      <div class="collapse navbar-collapse" id="ftco-nav">
-	        <ul class="navbar-nav m-auto">
-	        	<li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
-	        	<li class="nav-item"><a href="consumerPurchaseHistory.html" class="nav-link">Consumer Purchase History</a></li>
-            <li class="nav-item"><a href="verifyProducts.html" class="nav-link">Product Verification</a></li>
-	        </ul>
-	      </div>
-	    </div>
-	  </nav>
+    <!-- Modern Navigation -->
+    <nav class="modern-navbar" id="navbar">
+        <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="index.html" class="nav-brand">
+                    <i class="fas fa-shield-alt"></i> VerifiChain
+                </a>
+                
+                <ul class="nav-links d-none d-md-flex">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="consumerPurchaseHistory.html" class="nav-link">Purchase History</a></li>
+                    <li><a href="verifyProducts.html" class="nav-link">Verify Products</a></li>
+                </ul>
+                
+                <div class="d-flex gap-3">
+                    <a href="manufacturer.html" class="btn-modern btn-outline">Manufacturer</a>
+                    <a href="seller.html" class="btn-modern btn-secondary">Seller Portal</a>
+                </div>
+                
+                <!-- Mobile Menu Toggle -->
+                <button class="d-md-none btn-modern btn-outline" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
 
-    <section>
-      <div class="container">
-        <h2>
-          Consumer
-        </h2>
-        <h3>
-          Go to navigation bar to perform operations.
-        </h3>
+    <!-- Verification Hero -->
+    <section class="verification-hero">
+        <div class="container">
+            <h1 class="heading-1 mb-3">
+                <i class="fas fa-user-shield"></i>
+                Consumer Verification Hub
+            </h1>
+            <p class="lead">Instantly verify product authenticity with blockchain technology</p>
+            
+            <!-- Quantum Loader Animation -->
+            <div class="quantum-loader">
+                <div class="quantum-ring"></div>
+                <div class="quantum-ring"></div>
+                <div class="quantum-ring"></div>
+            </div>
+        </div>
+        
+        <!-- Background Effects -->
+        <div class="circuit-board"></div>
+        <div class="energy-wave"></div>
+        <div class="energy-wave"></div>
+        <div class="energy-wave"></div>
     </section>
-    <!-- END nav -->
 
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
-  <script src="js/popper.js"></script>
-  <script src="js/bootstrap.min.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/web3.min.js"></script>
-  <script src="js/truffle-contract.js"></script>
-  <script src="js/sellerDataApp.js"></script>
-  </body>
+    <!-- QR Scanner Section -->
+    <section class="qr-scanner-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="heading-2 text-gradient mb-4">Scan Product QR Code</h2>
+                <p class="lead">Point your camera at the product QR code for instant verification</p>
+            </div>
+            
+            <div class="scanner-interface holographic">
+                <div class="scanner-frame">
+                    <div class="scanner-corners">
+                        <div class="corner top-left"></div>
+                        <div class="corner top-right"></div>
+                        <div class="corner bottom-left"></div>
+                        <div class="corner bottom-right"></div>
+                    </div>
+                    <div class="scanner-placeholder">
+                        <i class="fas fa-qrcode" style="font-size: 4rem; color: var(--current-text-muted);"></i>
+                        <p class="mt-3 text-muted">Position QR code here</p>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <button class="btn-modern btn-primary" id="startScan">
+                        <i class="fas fa-camera"></i>
+                        Start Scanning
+                    </button>
+                    <button class="btn-modern btn-outline ml-3" id="uploadImage">
+                        <i class="fas fa-upload"></i>
+                        Upload Image
+                    </button>
+                </div>
+                
+                <!-- Sample Verification Result -->
+                <div class="verification-result authentic" id="verificationResult">
+                    <div class="text-center mb-4">
+                        <div class="verification-icon" style="font-size: 4rem; color: var(--blockchain-green);">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3 class="heading-3 text-gradient mt-3">Product Verified ✓</h3>
+                        <p class="text-muted">This product is authentic and registered on the blockchain</p>
+                    </div>
+                    
+                    <div class="product-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Product Name</div>
+                            <div class="detail-value">Premium Smartphone XZ</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Manufacturer</div>
+                            <div class="detail-value">TechCorp Industries</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Model Number</div>
+                            <div class="detail-value">XZ-2024-PRO</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Manufacturing Date</div>
+                            <div class="detail-value">March 15, 2024</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Blockchain ID</div>
+                            <div class="detail-value font-mono">0x4f8a...c2d5</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Verification Score</div>
+                            <div class="detail-value text-gradient">100%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blockchain Trail Section -->
+    <section class="blockchain-trail-section" style="padding: 4rem 0; display: none;" id="blockchainTrail">
+        <div class="container">
+            <h3 class="heading-3 text-center text-gradient mb-5">Product Journey on Blockchain</h3>
+            
+            <div class="blockchain-trail">
+                <div class="trail-step scroll-reveal-left">
+                    <div class="trail-icon">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <div class="trail-content">
+                        <h4>Manufacturing</h4>
+                        <p class="text-muted">Product registered by TechCorp Industries</p>
+                        <small class="text-gradient">Block #1247852 • March 15, 2024</small>
+                    </div>
+                </div>
+                
+                <div class="trail-step scroll-reveal-left">
+                    <div class="trail-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="trail-content">
+                        <h4>Distribution</h4>
+                        <p class="text-muted">Transferred to authorized distributor</p>
+                        <small class="text-gradient">Block #1248103 • March 18, 2024</small>
+                    </div>
+                </div>
+                
+                <div class="trail-step scroll-reveal-left">
+                    <div class="trail-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div class="trail-content">
+                        <h4>Retail Sale</h4>
+                        <p class="text-muted">Sold by TechStore Ltd.</p>
+                        <small class="text-gradient">Block #1248756 • March 22, 2024</small>
+                    </div>
+                </div>
+                
+                <div class="trail-step scroll-reveal-left">
+                    <div class="trail-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="trail-content">
+                        <h4>Consumer Verification</h4>
+                        <p class="text-muted">Verified by you right now</p>
+                        <small class="text-gradient">Block #1249204 • Today</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="heading-2 text-gradient mb-4">Why Choose BlockVerify?</h2>
+                <p class="lead">Advanced protection for consumers against counterfeit products</p>
+            </div>
+            
+            <div class="feature-showcase">
+                <div class="showcase-card hover-lift scroll-reveal">
+                    <div class="showcase-icon">
+                        <i class="fas fa-shield-virus"></i>
+                    </div>
+                    <h4 class="heading-4 mb-3">100% Authentic</h4>
+                    <p class="text-muted">Blockchain verification ensures products are genuine and not counterfeit</p>
+                </div>
+                
+                <div class="showcase-card hover-lift scroll-reveal">
+                    <div class="showcase-icon">
+                        <i class="fas fa-lightning-bolt"></i>
+                    </div>
+                    <h4 class="heading-4 mb-3">Instant Verification</h4>
+                    <p class="text-muted">Get verification results in under 3 seconds with QR code scanning</p>
+                </div>
+                
+                <div class="showcase-card hover-lift scroll-reveal">
+                    <div class="showcase-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h4 class="heading-4 mb-3">Complete History</h4>
+                    <p class="text-muted">View the complete journey of your product from manufacture to purchase</p>
+                </div>
+                
+                <div class="showcase-card hover-lift scroll-reveal">
+                    <div class="showcase-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h4 class="heading-4 mb-3">Mobile Friendly</h4>
+                    <p class="text-muted">Scan QR codes using any smartphone camera with our responsive interface</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/web3.min.js"></script>
+    <script src="js/truffle-contract.js"></script>
+    <script src="js/modern-interactions.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const startScanBtn = document.getElementById('startScan');
+            const uploadBtn = document.getElementById('uploadImage');
+            const verificationResult = document.getElementById('verificationResult');
+            const blockchainTrail = document.getElementById('blockchainTrail');
+            
+            // Simulate QR code scanning
+            startScanBtn.addEventListener('click', function() {
+                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Scanning...';
+                this.disabled = true;
+                
+                setTimeout(() => {
+                    verificationResult.style.display = 'block';
+                    blockchainTrail.style.display = 'block';
+                    this.innerHTML = '<i class="fas fa-check"></i> Scan Complete';
+                    
+                    // Scroll to results
+                    verificationResult.scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+                }, 2000);
+            });
+            
+            // Simulate image upload
+            uploadBtn.addEventListener('click', function() {
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = 'image/*';
+                input.click();
+                
+                input.addEventListener('change', function() {
+                    if (this.files[0]) {
+                        uploadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+                        
+                        setTimeout(() => {
+                            verificationResult.style.display = 'block';
+                            blockchainTrail.style.display = 'block';
+                            uploadBtn.innerHTML = '<i class="fas fa-check"></i> Verified';
+                            
+                            verificationResult.scrollIntoView({ 
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }, 1500);
+                    }
+                });
+            });
+            
+            // Scroll reveal animations
+            const scrollElements = document.querySelectorAll('.scroll-reveal, .scroll-reveal-left');
+            
+            const scrollObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        scrollObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.2 });
+            
+            scrollElements.forEach(element => {
+                scrollObserver.observe(element);
+            });
+        });
+    </script>
+</body>
 </html>
-
-
-
-
